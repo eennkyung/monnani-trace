@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>못난이 사생대회</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ── 시작 화면 ── -->
+    <div id="screen-start" class="screen active">
+      <div class="hero-img">
+        <!-- 시작 화면 대표 이미지: 토마토 (이미 배경 없음) -->
+        <img id="hero-produce" src="images/tomato.png" alt="못난이 토마토" />
+      </div>
+      <div class="start-body">
+        <p class="tag">못난이 사생대회</p>
+        <h1>개성 넘치는 실루엣을<br/>따라 그려주세요!</h1>
+        <p class="participants"><span id="participant-count">8,264,012</span>명이 참여하고 있어요!</p>
+        <button id="btn-start" class="btn-dark">도전하고 농산물 박스 받기</button>
+        <p class="caption">삐뚤빼뚤해도 괜찮아요 💚 못난이도 맛있어요</p>
+      </div>
+    </div>
+
+    <!-- ── 게임 화면 ── -->
+    <div id="screen-game" class="screen">
+      <div class="game-header">
+        <div class="pill pill-stage" id="stage-label">1 / 4</div>
+        <div class="item-name" id="item-name">못난이 가지</div>
+        <div class="pill pill-score" id="score-live">0%</div>
+      </div>
+      <div class="hint-text">실루엣을 따라 그려보세요 ✏️</div>
+      <div class="canvas-wrapper">
+        <canvas id="canvas-guide"></canvas>
+        <canvas id="canvas-draw"></canvas>
+        <div id="overlay-feedback" class="overlay-feedback hidden"></div>
+      </div>
+      <div class="game-footer">
+        <button id="btn-clear" class="btn-ghost">지우기 🗑</button>
+        <button id="btn-submit" class="btn-dark" style="display:none">채점하기</button>
+      </div>
+    </div>
+
+    <!-- ── 단계 결과 ── -->
+    <div id="screen-result" class="screen">
+      <p class="result-tag" id="result-tag">채점 완료</p>
+      <div class="result-emoji" id="result-emoji">🌟</div>
+      <div class="result-score-wrap">
+        <span id="result-score-val">0</span><span class="pct">점</span>
+      </div>
+      <p class="result-title" id="result-title">훌륭해요!</p>
+      <p class="result-comment" id="result-comment"></p>
+      <button id="btn-next" class="btn-dark">다음 단계 →</button>
+    </div>
+
+    <!-- ── 최종 결과 ── -->
+    <div id="screen-final" class="screen">
+      <p class="final-tag">사생대회 종료!</p>
+      <div class="final-trophy">🏆</div>
+      <div class="total-score-wrap">
+        <p class="total-label">최종 점수</p>
+        <div class="total-score">
+          <span id="total-score-val">0</span><span class="pct">점</span>
+        </div>
+      </div>
+      <p class="grade" id="final-grade"></p>
+      <div class="score-board" id="score-board"></div>
+      <button id="btn-restart" class="btn-dark">다시 도전하기 🔄</button>
+    </div>
+
+  </div>
+
+  <script src="shapes.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
